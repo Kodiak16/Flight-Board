@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Overhead Departures</title>
+  <link rel="preconnect" href="https://googleapis.com" />
+  <link rel="preconnect" href="https://gstatic.com" crossorigin />
+  <link
+    href="https://googleapis.com/css2?family=Playfair+Display:wght@700&family=Share+Tech+Mono&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="wood-cabinet">
+    <section class="brass-bezel">
+      <!-- Top Header & Radius Selector -->
+      <header class="board-header">
+                <div class="brass-plaque">
+          <h1>OVERHEAD DEPARTURES</h1>
+          <span class="subtitle">LIVE SKY RADAR</span>
+        </div>
+
+        <button class="sensor-btn" id="enable-sensors-btn" title="Use your live GPS and phone compass">
+          ⌖ LOCK MY LOCATION
+        </button>
+
+
+        <div class="radius-control" role="group" aria-label="Search radius in miles">
+          <span class="control-label">RANGE (MI)</span>
+          <div class="switch-bank">
+            <button class="brass-btn" data-radius="15">15</button>
+            <button class="brass-btn active" data-radius="25">25</button>
+            <button class="brass-btn" data-radius="50">50</button>
+            <button class="brass-btn" data-radius="100">100</button>
+          </div>
+        </div>
+      </header>
+
+      <!-- Column Headers -->
+      <div class="board-columns" aria-hidden="true">
+        <span>FLIGHT</span>
+        <span>AIRLINE</span>
+        <span>ROUTE</span>
+        <span>ALTITUDE</span>
+        <span>DIST</span>
+      </div>
+
+      <!-- Main Split-Flap Rows (Airborne Flights) -->
+      <div class="flap-board" id="airborne-board">
+        <!-- Row 1 -->
+        <div class="flap-row">
+          <div class="cell flight"><span class="flap">AAL 1420</span></div>
+          <div class="cell airline"><span class="flap">AMERICAN</span></div>
+          <div class="cell route">
+            <span class="flap">PHX</span>
+            <span class="arrow">→</span>
+            <button class="flap dest-btn" data-dest="DEN" title="View destination postcard">
+              DEN
+            </button>
+          </div>
+          <div class="cell alt"><span class="flap">28,400 FT</span></div>
+          <div class="cell dist"><span class="flap">6.2 MI</span></div>
+        </div>
+
+        <!-- Row 2 -->
+        <div class="flap-row">
+          <div class="cell flight"><span class="flap">SWA 892</span></div>
+          <div class="cell airline"><span class="flap">SOUTHWEST</span></div>
+          <div class="cell route">
+            <span class="flap">PHX</span>
+            <span class="arrow">→</span>
+            <button class="flap dest-btn" data-dest="SAN" title="View destination postcard">
+              SAN
+            </button>
+          </div>
+          <div class="cell alt"><span class="flap">14,100 FT</span></div>
+          <div class="cell dist"><span class="flap">11.8 MI</span></div>
+        </div>
+
+        <!-- Row 3 -->
+        <div class="flap-row">
+          <div class="cell flight"><span class="flap">DAL 519</span></div>
+          <div class="cell airline"><span class="flap">DELTA</span></div>
+          <div class="cell route">
+            <span class="flap">PHX</span>
+            <span class="arrow">→</span>
+            <button class="flap dest-btn" data-dest="SEA" title="View destination postcard">
+              SEA
+            </button>
+          </div>
+          <div class="cell alt"><span class="flap">34,000 FT</span></div>
+          <div class="cell dist"><span class="flap">19.4 MI</span></div>
+        </div>
+      </div>
+
+      <!-- Collapsible Grounded / Taxiing Drawer -->
+      <details class="grounded-drawer" id="grounded-drawer">
+        <summary class="drawer-toggle">
+          <span class="drawer-title">▸ GROUNDED / TAXIING AIRCRAFT (2)</span>
+          <span class="drawer-hint">TAP TO INSPECT</span>
+        </summary>
+
+        <div class="flap-board grounded-list" id="grounded-board">
+          <!-- Grounded Sample Row 1 -->
+          <div class="flap-row grounded-row">
+            <div class="cell flight"><span class="flap">SWA 2104</span></div>
+            <div class="cell airline"><span class="flap">SOUTHWEST</span></div>
+            <div class="cell route">
+              <span class="flap">PHX</span>
+              <span class="arrow">→</span>
+              <button class="flap dest-btn" data-dest="LAS" title="View destination postcard">
+                LAS
+              </button>
+            </div>
+            <div class="cell alt"><span class="flap status-ground">ON GROUND</span></div>
+            <div class="cell dist"><span class="flap">2.1 MI</span></div>
+          </div>
+
+          <!-- Grounded Sample Row 2 -->
+          <div class="flap-row grounded-row">
+            <div class="cell flight"><span class="flap">AAL 608</span></div>
+            <div class="cell airline"><span class="flap">AMERICAN</span></div>
+            <div class="cell route">
+              <span class="flap">PHX</span>
+              <span class="arrow">→</span>
+              <button class="flap dest-btn" data-dest="ORD" title="View destination postcard">
+                ORD
+              </button>
+            </div>
+            <div class="cell alt"><span class="flap status-ground">TAXIING</span></div>
+            <div class="cell dist"><span class="flap">2.4 MI</span></div>
+          </div>
+        </div>
+      </details>
+    </section>
+  </main>
+
+  <!-- Bottom-Right Pocket Brass Compass -->
+  <aside class="compass-widget" aria-label="Closest aircraft compass">
+    <div class="compass-case">
+      <div class="compass-dial">
+        <span class="dir dir-n">N</span>
+        <span class="dir dir-e">E</span>
+        <span class="dir dir-s">S</span>
+        <span class="dir dir-w">W</span>
+
+        <!-- Rotating Needle -->
+        <div class="compass-needle" id="compass-needle" style="transform: rotate(45deg);">
+          <div class="needle-north"></div>
+          <div class="needle-south"></div>
+        </div>
+        <div class="compass-pin"></div>
+      </div>
+    </div>
+    <div class="compass-tag" id="compass-tag">
+      AAL 1420 • 6.2 MI NE
+    </div>
+  </aside>
+
+  <!-- Vintage Destination Postcard Overlay -->
+  <div class="postcard-backdrop hidden" id="postcard-modal" role="dialog" aria-modal="true" aria-labelledby="postcard-city">
+    <article class="postcard">
+      <button class="postcard-close" id="postcard-close" aria-label="Close postcard">✕</button>
+
+      <!-- Left Half: Dynamic Destination Art -->
+      <div class="postcard-art">
+        <img
+          id="postcard-img"
+          src="images/DEFAULT.jpg"
+          alt="Destination view"
+        />
+        <div class="postcard-banner">
+          <span class="greetings">GREETINGS FROM</span>
+          <h2 id="postcard-city">DENVER, CO</h2>
+        </div>
+      </div>
+
+      <!-- Center Divider Line -->
+      <div class="postcard-divider" aria-hidden="true"></div>
+
+      <!-- Right Half: Dynamic Stamp, Postmark, Time & Weather -->
+      <div class="postcard-details">
+        <div class="stamp-area">
+          <!-- Wavy Postmark -->
+          <div class="postmark">
+            <span>AIR MAIL</span>
+            <span id="postmark-code">DEN • USA</span>
+          </div>
+
+          <!-- Dynamic Destination Postage Stamp -->
+          <div class="postage-stamp">
+            <div class="stamp-inner">
+              <img
+                id="stamp-img"
+                src="images/DEFAULT.jpg"
+                alt="Destination stamp art"
+              />
+              <span class="stamp-code" id="stamp-code">DEN</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="postcard-message">
+          <p class="flight-note" id="postcard-flight-note">
+            FLIGHT AAL 1420 • EN ROUTE FROM PHX
+          </p>
+
+          <div class="postcard-stats">
+            <div class="stat-line">
+              <span class="stat-label">LOCAL TIME:</span>
+              <span class="stat-value" id="postcard-time">5:30 PM MST</span>
+            </div>
+            <div class="stat-line">
+              <span class="stat-label">WEATHER:</span>
+              <span class="stat-value" id="postcard-weather">46°F • CLEAR SKY</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </article>
+  </div>
+
+    <script src="js/mockData.js"></script>
+    <script src="js/math.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/app.js"></script>
+
+</body>
+</html>

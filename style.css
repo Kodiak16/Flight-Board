@@ -1,0 +1,810 @@
+:root {
+  --wood-dark: #26160c;
+  --wood-mid: #3e2414;
+  --brass-light: #e6c67c;
+  --brass-mid: #c59b47;
+  --brass-dark: #7c5c20;
+  --flap-bg: #181715;
+  --flap-border: #0c0b0a;
+  --text-cream: #f4ebd9;
+  --text-amber: #ffbe4f;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+  background: radial-gradient(circle at top, #331e12 0%, #160c06 100%);
+  color: var(--text-cream);
+  font-family: 'Share Tech Mono', monospace;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 20px 12px 110px; /* Extra bottom padding for the future compass */
+}
+
+/* Outer Walnut Wood Cabinet */
+.wood-cabinet {
+  width: 100%;
+  max-width: 920px;
+  background: repeating-linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.02) 0px,
+      rgba(255, 255, 255, 0.02) 2px,
+      transparent 2px,
+      transparent 8px
+    ),
+    linear-gradient(145deg, var(--wood-mid), var(--wood-dark));
+  padding: 16px;
+  border-radius: 14px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.75), inset 0 1px 2px rgba(255, 255, 255, 0.15);
+  border: 2px solid #4d2e1b;
+}
+
+/* Inner Brushed Brass Bezel */
+.brass-bezel {
+  border: 3px solid var(--brass-mid);
+  border-radius: 8px;
+  background-color: #12100e;
+  padding: 18px;
+  box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.9), 0 0 0 1px var(--brass-dark);
+}
+
+/* Header & Brass Plaque */
+.board-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  padding-bottom: 16px;
+  border-bottom: 2px solid var(--brass-dark);
+  margin-bottom: 14px;
+}
+
+.brass-plaque {
+  background: linear-gradient(135deg, var(--brass-light), var(--brass-mid) 60%, var(--brass-dark));
+  color: #1f1407;
+  padding: 10px 18px;
+  border-radius: 4px;
+  border: 1px solid #f5dfa6;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.6);
+}
+
+.brass-plaque h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.35rem;
+  letter-spacing: 1.5px;
+  line-height: 1.1;
+}
+
+.brass-plaque .subtitle {
+  display: block;
+  font-size: 0.75rem;
+  letter-spacing: 2px;
+  font-weight: bold;
+  opacity: 0.85;
+  margin-top: 2px;
+}
+
+/* Radius Toggle Switch Bank */
+.radius-control {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 6px;
+}
+
+.control-label {
+  font-size: 0.75rem;
+  color: var(--brass-light);
+  letter-spacing: 1.5px;
+}
+
+.switch-bank {
+  display: flex;
+  gap: 6px;
+  background: #0a0908;
+  padding: 4px;
+  border-radius: 6px;
+  border: 1px solid var(--brass-dark);
+}
+
+.brass-btn {
+  background: #241e18;
+  color: var(--brass-light);
+  border: 1px solid var(--brass-dark);
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 0.9rem;
+  padding: 6px 12px;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.brass-btn:hover {
+  background: #362c22;
+}
+
+.brass-btn.active {
+  background: linear-gradient(180deg, var(--brass-light), var(--brass-mid));
+  color: #1b1206;
+  font-weight: bold;
+  border-color: #fff0c2;
+  box-shadow: 0 0 8px rgba(230, 198, 124, 0.4);
+}
+
+/* Board Grid Columns */
+.board-columns,
+.flap-row {
+  display: grid;
+  grid-template-columns: 1.1fr 1.3fr 1.5fr 1.1fr 0.9fr;
+  gap: 10px;
+  align-items: center;
+}
+
+.board-columns {
+  font-size: 0.78rem;
+  color: var(--brass-mid);
+  letter-spacing: 1.5px;
+  padding: 0 6px 8px;
+}
+
+.flap-board {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.flap-row {
+  background: #1c1916;
+  padding: 8px 6px;
+  border-radius: 6px;
+  border: 1px solid #2c2620;
+}
+
+/* Individual Split-Flap Tiles */
+.flap {
+  position: relative;
+  display: inline-block;
+  background: linear-gradient(180deg, #22201d 0%, #151412 49%, #1c1a17 51%, #11100e 100%);
+  color: var(--text-cream);
+  padding: 6px 10px;
+  border-radius: 4px;
+  border: 1px solid var(--flap-border);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  font-size: 1.05rem;
+  letter-spacing: 1px;
+}
+
+/* Horizontal split-flap hinge line */
+.flap::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 1px;
+  background: rgba(0, 0, 0, 0.85);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+
+.route {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.arrow {
+  color: var(--brass-mid);
+}
+
+/* Clickable Destination Flap */
+.dest-btn {
+  font-family: 'Share Tech Mono', monospace;
+  color: var(--text-amber);
+  border-color: var(--brass-dark);
+  cursor: pointer;
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+
+.dest-btn:hover {
+  transform: translateY(-1px);
+  border-color: var(--brass-light);
+  box-shadow: 0 0 10px rgba(255, 190, 79, 0.35);
+}
+
+/* Responsive Layout for iPhone / Mobile Screens */
+@media (max-width: 680px) {
+  .board-columns {
+    display: none; /* Hide wide desktop headers on mobile */
+  }
+
+  .flap-row {
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    padding: 10px;
+  }
+
+  .cell.route {
+    grid-column: span 2;
+    justify-content: flex-start;
+  }
+
+  .cell.dist {
+    text-align: right;
+  }
+
+  .radius-control {
+    align-items: flex-start;
+    width: 100%;
+  }
+}
+
+/* =========================================
+   STEP 2: GROUNDED DRAWER & BRASS COMPASS
+   ========================================= */
+
+/* Collapsible Grounded Aircraft Drawer */
+.grounded-drawer {
+  margin-top: 18px;
+  border-top: 2px dashed var(--brass-dark);
+  padding-top: 14px;
+}
+
+.drawer-toggle {
+  list-style: none; /* Hides default browser triangle */
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #1a1612;
+  border: 1px solid var(--brass-dark);
+  color: var(--brass-light);
+  padding: 10px 14px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.85rem;
+  letter-spacing: 1.2px;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+/* Hides default Safari/iOS disclosure triangle */
+.drawer-toggle::-webkit-details-marker {
+  display: none;
+}
+
+.drawer-toggle:hover {
+  background: #251f19;
+  border-color: var(--brass-mid);
+}
+
+.drawer-hint {
+  font-size: 0.72rem;
+  color: var(--brass-mid);
+  opacity: 0.85;
+}
+
+/* Rotate indicator arrow when open */
+.grounded-drawer[open] .drawer-toggle {
+  border-bottom-left-radius: 0;
+  border-bottom-right-radius: 0;
+  border-bottom-color: transparent;
+  background: #221c16;
+}
+
+.grounded-list {
+  background: #110f0d;
+  padding: 10px;
+  border: 1px solid var(--brass-dark);
+  border-top: none;
+  border-bottom-left-radius: 6px;
+  border-bottom-right-radius: 6px;
+}
+
+.grounded-row {
+  opacity: 0.82;
+}
+
+.status-ground {
+  color: #b8a992;
+  font-size: 0.9rem;
+}
+
+/* Bottom-Right Pocket Brass Compass */
+.compass-widget {
+  position: fixed;
+  bottom: 18px;
+  right: 18px;
+  z-index: 50;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.compass-case {
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  background: conic-gradient(
+    from 45deg,
+    var(--brass-light),
+    var(--brass-dark),
+    var(--brass-mid),
+    var(--brass-light),
+    var(--brass-dark),
+    var(--brass-light)
+  );
+  padding: 7px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.85), inset 0 1px 2px rgba(255, 255, 255, 0.5);
+  border: 1px solid #f3dc9f;
+}
+
+.compass-dial {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: radial-gradient(circle, #241f1a 0%, #0e0c0a 100%);
+  border: 2px solid var(--brass-dark);
+  box-shadow: inset 0 0 12px rgba(0, 0, 0, 0.95);
+}
+
+.dir {
+  position: absolute;
+  font-size: 0.65rem;
+  font-weight: bold;
+  color: var(--brass-light);
+}
+
+.dir-n {
+  top: 4px;
+  left: 50%;
+  transform: translateX(-50%);
+  color: #ff6b4a;
+}
+
+.dir-s {
+  bottom: 4px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.dir-e {
+  right: 6px;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.dir-w {
+  left: 6px;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+/* Rotating Needle */
+.compass-needle {
+  position: absolute;
+  inset: 0;
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.needle-north {
+  position: absolute;
+  top: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0;
+  height: 0;
+  border-left: 5px solid transparent;
+  border-right: 5px solid transparent;
+  border-bottom: 26px solid #e04f33; /* Warm vintage red tip pointing to plane */
+}
+
+.needle-south {
+  position: absolute;
+  bottom: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0;
+  height: 0;
+  border-left: 5px solid transparent;
+  border-right: 5px solid transparent;
+  border-top: 26px solid var(--brass-light);
+}
+
+.compass-pin {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 10px;
+  height: 10px;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: radial-gradient(circle, #fff3cf, var(--brass-dark));
+  border: 1px solid #1a1208;
+}
+
+/* Brass Readout Tag Below Compass */
+.compass-tag {
+  background: linear-gradient(135deg, var(--brass-light), var(--brass-mid));
+  color: #1c1206;
+  font-size: 0.72rem;
+  font-weight: bold;
+  letter-spacing: 0.8px;
+  padding: 4px 10px;
+  border-radius: 4px;
+  border: 1px solid #f7e4b2;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.75);
+  white-space: nowrap;
+}
+
+/* Mobile Adjustments for Compass & Drawer */
+@media (max-width: 680px) {
+  .drawer-hint {
+    display: none;
+  }
+
+  .compass-widget {
+    bottom: 12px;
+    right: 12px;
+  }
+
+  .compass-case {
+    width: 82px;
+    height: 82px;
+    padding: 6px;
+  }
+
+  .needle-north {
+    top: 11px;
+    border-bottom-width: 22px;
+  }
+
+  .needle-south {
+    bottom: 11px;
+    border-top-width: 22px;
+  }
+}
+
+/* =========================================
+   STEP 3: VINTAGE DESTINATION POSTCARD
+   ========================================= */
+
+.postcard-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: rgba(12, 7, 4, 0.82);
+  backdrop-filter: blur(4px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 16px;
+}
+
+.postcard-backdrop.hidden {
+  display: none;
+}
+
+/* Aged Cream Cardstock Container */
+.postcard {
+  position: relative;
+  width: 100%;
+  max-width: 720px;
+  /* Subtle warm tea-stained center-to-edge gradient + paper fiber lines */
+  background: 
+    radial-gradient(ellipse at center, #f6eedc 55%, #dfcfa9 100%),
+    repeating-linear-gradient(
+      0deg,
+      rgba(139, 105, 62, 0.04) 0px,
+      rgba(139, 105, 62, 0.04) 1px,
+      transparent 1px,
+      transparent 4px
+    );
+  color: #2b1d12;
+  border-radius: 6px;
+  padding: 18px;
+  /* Soft inner sepia vignette along the paper edges */
+  box-shadow: 
+    0 25px 60px rgba(0, 0, 0, 0.9),
+    0 0 0 3px var(--brass-mid),
+    inset 0 0 32px rgba(133, 96, 52, 0.35);
+  display: grid;
+  grid-template-columns: 1.15fr 2px 1fr;
+  gap: 18px;
+}
+
+.postcard-close {
+  position: absolute;
+  top: -12px;
+  right: -12px;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--brass-light), var(--brass-mid));
+  color: #1f1407;
+  border: 2px solid #fff3cf;
+  font-weight: bold;
+  font-size: 0.95rem;
+  cursor: pointer;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.6);
+  z-index: 10;
+}
+
+/* Left Side: Destination Photo & Retro Banner */
+.postcard-art {
+  position: relative;
+  border-radius: 4px;
+  overflow: hidden;
+  border: 4px solid #fffaf0;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.25);
+  min-height: 230px;
+  background: #3a2a1d;
+}
+
+.postcard-art img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: sepia(0.22) contrast(1.05);
+  display: block;
+}
+
+.postcard-banner {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 14px 12px 10px;
+  background: linear-gradient(to top, rgba(24, 14, 7, 0.9), transparent);
+  color: #fff6e5;
+}
+
+.postcard-banner .greetings {
+  display: block;
+  font-size: 0.7rem;
+  letter-spacing: 2px;
+  color: var(--brass-light);
+}
+
+.postcard-banner h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.45rem;
+  letter-spacing: 1px;
+}
+
+/* Center Postcard Ink Line */
+.postcard-divider {
+  background: repeating-linear-gradient(
+    to bottom,
+    #8c7355 0px,
+    #8c7355 6px,
+    transparent 6px,
+    transparent 10px
+  );
+  opacity: 0.6;
+}
+
+/* Right Side: Stamp, Postmark, Time & Weather */
+.postcard-details {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.stamp-area {
+  display: flex;
+  justify-content: flex-end;
+  align-items: flex-start;
+  position: relative;
+}
+
+/* Vintage Ink Postmark */
+.postmark {
+  position: absolute;
+  right: 64px;
+  top: 14px;
+  width: 76px;
+  height: 76px;
+  border-radius: 50%;
+  border: 2px solid rgba(58, 42, 29, 0.45);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  font-size: 0.62rem;
+  font-weight: bold;
+  letter-spacing: 1px;
+  color: rgba(58, 42, 29, 0.65);
+  transform: rotate(-14deg);
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* Serrated Aged Postage Stamp */
+.postage-stamp {
+  width: 78px;
+  height: 92px;
+  padding: 6px;
+  background: #f5ebd4;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.28);
+  /* Perforated stamp edges */
+  background-image: radial-gradient(circle at 0 50%, transparent 3px, #f5ebd4 3.5px),
+    radial-gradient(circle at 100% 50%, transparent 3px, #f5ebd4 3.5px);
+  background-size: 100% 10px;
+  border: 1px dashed #a88f68;
+}
+
+.stamp-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border: 1px solid #7c5c20;
+}
+
+.stamp-inner img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: sepia(0.35) contrast(1.1);
+}
+
+.stamp-code {
+  position: absolute;
+  bottom: 2px;
+  right: 3px;
+  background: rgba(24, 15, 7, 0.82);
+  color: var(--brass-light);
+  font-size: 0.65rem;
+  padding: 1px 4px;
+  border-radius: 2px;
+}
+
+/* Handwritten-feel Postcard Lines */
+.postcard-message {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.flight-note {
+  font-size: 0.78rem;
+  color: #6b4e35;
+  border-bottom: 1px solid #cbb894;
+  padding-bottom: 6px;
+}
+
+.postcard-stats {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.stat-line {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  border-bottom: 1px solid #cbb894;
+  padding-bottom: 4px;
+  font-size: 0.88rem;
+}
+
+.stat-label {
+  color: #78593d;
+  font-size: 0.75rem;
+}
+
+.stat-value {
+  font-weight: bold;
+  color: #24160b;
+}
+
+/* Mobile Stacking for iPhone */
+@media (max-width: 680px) {
+  .postcard {
+    grid-template-columns: 1fr;
+    gap: 14px;
+    max-height: 90vh;
+    overflow-y: auto;
+  }
+
+  .postcard-art {
+    min-height: 170px;
+  }
+
+  .postcard-divider {
+    height: 2px;
+    background: repeating-linear-gradient(
+      to right,
+      #8c7355 0px,
+      #8c7355 6px,
+      transparent 6px,
+      transparent 10px
+    );
+  }
+}
+
+/* =========================================
+   STEP 4: SPLIT-FLAP FLIP ANIMATION
+   ========================================= */
+@keyframes flapDrop {
+  0% {
+    transform: perspective(300px) rotateX(-85deg);
+    opacity: 0.3;
+  }
+  100% {
+    transform: perspective(300px) rotateX(0deg);
+    opacity: 1;
+  }
+}
+
+.flap-animate {
+  animation: flapDrop 0.35s cubic-bezier(0.2, 0.8, 0.3, 1) forwards;
+}
+
+.empty-board-msg {
+  text-align: center;
+  padding: 24px 12px;
+  color: var(--brass-light);
+  letter-spacing: 1.5px;
+  font-size: 0.95rem;
+}
+
+/* =========================================
+   STEP 5B: LIVE GPS & COMPASS SENSOR BUTTON
+   ========================================= */
+.sensor-btn {
+  background: #1f1914;
+  color: var(--text-amber);
+  border: 1px solid var(--brass-mid);
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 0.8rem;
+  letter-spacing: 1px;
+  padding: 8px 14px;
+  border-radius: 5px;
+  cursor: pointer;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.6);
+  transition: all 0.15s ease;
+}
+
+.sensor-btn:hover {
+  background: #2e251d;
+  border-color: var(--brass-light);
+}
+
+.sensor-btn.locked {
+  background: #1b2e1e;
+  color: #9be8a8;
+  border-color: #4f9e5d;
+}
+
+/* =========================================
+   POSTCARD PHOTO DEVELOPING FADE-IN (CSS ONLY)
+   ========================================= */
+.postcard-photo-frame,
+.stamp-art {
+  background-color: #d8c8ae;
+}
+
+#postcard-modal:not(.hidden) #postcard-img,
+#postcard-modal:not(.hidden) #stamp-img {
+  animation: postcardDevelop 1.15s ease-out forwards;
+}
+
+/* Smooth opacity fade when a new postcard image finishes loading */
+.postcard-photo-frame,
+.stamp-art {
+  background-color: #d8c8ae;
+}
+
+#postcard-img,
+#stamp-img {
+  transition: opacity 0.25s ease-in-out;
+}
